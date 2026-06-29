@@ -2,10 +2,12 @@ import "./Navbar.css";
 import { Link } from "react-router";
 import { PiShoppingCartThin } from "react-icons/pi";
 import { CiHeart } from "react-icons/ci";
+import { useCart } from "@/stores/useCartStore";
+import { useWish } from "@/stores/useWishlistStore";
 
 export default function Navbar() {
-  let cartContent: number = 0;
-  let whishContent: number = 0;
+  let cartContent: number = useCart((state) => state.totalItems());
+  let wishContent: number = useWish((state) => state.totalItems());
 
   return (
     <div className="nav min-h-18 flex items-center justify-between px-4">
@@ -20,8 +22,8 @@ export default function Navbar() {
             <PiShoppingCartThin size={32} />
           </Link>
         </li>
-        <li className="wishIcon relative" data-whish-content={whishContent}>
-          <Link to={"/whishlist"}>
+        <li className="wishIcon relative" data-wish-content={wishContent}>
+          <Link to={"/wishlist"}>
             <CiHeart size={32} />
           </Link>
         </li>

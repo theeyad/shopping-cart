@@ -96,7 +96,7 @@
 }
 
 .card__action-btn:focus-visible {
-  outline: 2px solid #222;
+  outline: 2px solid #f6e782;
   outline-offset: 2px;
 }
 

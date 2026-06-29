@@ -2,8 +2,11 @@ import "./Card.css";
 import { useRef } from "react";
 import { PiShoppingCartThin } from "react-icons/pi";
 import { CiHeart } from "react-icons/ci";
+import { useCart } from "@/stores/useCartStore";
+import { useWish } from "@/stores/useWishlistStore";
 
 interface CardProps {
+  cardId: string;
   imageAvif?: string;
   imageWebp?: string;
   productName?: string;
@@ -15,13 +18,13 @@ const ZOOM = 10;
 const LENS_SIZE = 65;
 
 export default function Card({
+  cardId = "",
   imageAvif = "",
   imageWebp = "",
   productName = "Product Name",
   description = "Short product description goes here.",
   price = "$0.00",
 }: CardProps) {
-
   // Zoom Effect
   const wrapperRef = useRef<HTMLDivElement>(null);
   const lensRef = useRef<HTMLDivElement>(null);
@@ -57,17 +60,36 @@ export default function Card({
     if (lensRef.current) lensRef.current.style.display = "none";
   }
 
-  // Add To Cart/Whishlist Logic
-  function addToCart() {
+  // Add To Cart/wishlist Logic
+  const toggleCart = useCart((state) => state.toggle);
+  const isInCart = useCart((state) => state.isInCart);
+  const toggleWish = useWish((state) => state.toggle);
+  const isInWish = useWish((state) => state.isInWish);
 
+  function handleCart() {
+    toggleCart({
+      cardId: cardId,
+      imageAvif: imageAvif,
+      imageWebp: imageWebp,
+      productName: productName,
+      description: description,
+      price: price,
+    });
   }
 
-  function addToWish() {
-    
+  function handleWish() {
+    toggleWish({
+      cardId: cardId,
+      imageAvif: imageAvif,
+      imageWebp: imageWebp,
+      productName: productName,
+      description: description,
+      price: price,
+    });
   }
 
   return (
-    <div className="card">
+    <div id={cardId} className="card">
       <div
         className="card__image-wrapper"
         ref={wrapperRef}
@@ -76,7 +98,12 @@ export default function Card({
       >
         <picture>
           <source srcSet={imageAvif} type="image/avif" />
-          <img className="card__image" src={imageWebp} alt={productName} />
+          <img
+            className="card__image"
+            src={imageWebp}
+            alt={productName}
+            loading="lazy"
+          />
         </picture>
 
         <div ref={lensRef} className="card__lens" style={{ display: "none" }}>
@@ -92,15 +119,15 @@ export default function Card({
         <div className="card__actions">
           <button
             className="card__action-btn"
-            onClick={addToCart}
-            aria-label="Add to wishlist"
+            onClick={handleWish}
+            aria-label={isInWish(cardId) ? `Remove from cart` : `Add to cart`}
           >
             <CiHeart />
           </button>
           <button
             className="card__action-btn"
-            onClick={addToWish}
-            aria-label="Add to cart"
+            onClick={handleCart}
+            aria-label={isInCart(cardId) ? `Remove from cart` : `Add to cart`}
           >
             <PiShoppingCartThin />
           </button>

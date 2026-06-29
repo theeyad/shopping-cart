@@ -14,7 +14,7 @@ function App() {
         <Route path="/" element={<ProductsPage />} />
         <Route path="/products" element={<ProductsPage />} />
         <Route path="/cart" element={<CartPage />} />
-        <Route path="/whishlist" element={<Wishlist />} />
+        <Route path="/wishlist" element={<Wishlist />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </>
