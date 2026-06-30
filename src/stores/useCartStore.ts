@@ -15,6 +15,7 @@ interface cartStore {
   totalItems: () => number;
   add: (product: productObj) => void;
   remove: (product: productObj) => void;
+  clear: () => void;
   toggle: (product: productObj) => void;
   isInCart: (cardId: string) => boolean;
 }
@@ -24,7 +25,7 @@ export const useCart = create<cartStore>()(
     (set, get) => ({
       cartProducts: [],
       totalItems: () => {
-        return get().cartProducts.length
+        return get().cartProducts.length;
       },
       add: (product: productObj) => {
         set((state) => {
@@ -41,6 +42,11 @@ export const useCart = create<cartStore>()(
               (p: productObj) => p.cardId !== product.cardId,
             ),
           };
+        });
+      },
+      clear: () => {
+        set(() => {
+          return { cartProducts: [] };
         });
       },
       toggle: (product: productObj) => {

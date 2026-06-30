@@ -15,6 +15,7 @@ interface wishListStore {
   totalItems: () => number;
   add: (product: productObj) => void;
   remove: (product: productObj) => void;
+  clear: () => void;
   toggle: (product: productObj) => void;
   isInWish: (cardId: string) => boolean;
 }
@@ -41,6 +42,11 @@ export const useWish = create<wishListStore>()(
               (p: productObj) => p.cardId !== product.cardId,
             ),
           };
+        });
+      },
+      clear() {
+        set(() => {
+          return { wishProducts: [] };
         });
       },
       toggle(product) {

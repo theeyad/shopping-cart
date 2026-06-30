@@ -62,31 +62,7 @@ export default function Card({
 
   // Add To Cart/wishlist Logic
   const toggleCart = useCart((state) => state.toggle);
-  const isInCart = useCart((state) => state.isInCart);
   const toggleWish = useWish((state) => state.toggle);
-  const isInWish = useWish((state) => state.isInWish);
-
-  function handleCart() {
-    toggleCart({
-      cardId: cardId,
-      imageAvif: imageAvif,
-      imageWebp: imageWebp,
-      productName: productName,
-      description: description,
-      price: price,
-    });
-  }
-
-  function handleWish() {
-    toggleWish({
-      cardId: cardId,
-      imageAvif: imageAvif,
-      imageWebp: imageWebp,
-      productName: productName,
-      description: description,
-      price: price,
-    });
-  }
 
   return (
     <div id={cardId} className="card">
@@ -119,15 +95,31 @@ export default function Card({
         <div className="card__actions">
           <button
             className="card__action-btn"
-            onClick={handleWish}
-            aria-label={isInWish(cardId) ? `Remove from cart` : `Add to cart`}
+            onClick={() =>
+              toggleWish({
+                cardId: cardId,
+                imageAvif: imageAvif,
+                imageWebp: imageWebp,
+                productName: productName,
+                description: description,
+                price: price,
+              })
+            }
           >
             <CiHeart />
           </button>
           <button
             className="card__action-btn"
-            onClick={handleCart}
-            aria-label={isInCart(cardId) ? `Remove from cart` : `Add to cart`}
+            onClick={() =>
+              toggleCart({
+                cardId: cardId,
+                imageAvif: imageAvif,
+                imageWebp: imageWebp,
+                productName: productName,
+                description: description,
+                price: price,
+              })
+            }
           >
             <PiShoppingCartThin />
           </button>
