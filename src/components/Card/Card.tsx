@@ -6,7 +6,7 @@ import { useCart } from "@/stores/useCartStore";
 import { useWish } from "@/stores/useWishlistStore";
 
 interface CardProps {
-  cardId: string;
+  productId: string;
   imageAvif?: string;
   imageWebp?: string;
   productName?: string;
@@ -18,7 +18,7 @@ const ZOOM = 10;
 const LENS_SIZE = 65;
 
 export default function Card({
-  cardId = "",
+  productId = "",
   imageAvif = "",
   imageWebp = "",
   productName = "Product Name",
@@ -65,7 +65,7 @@ export default function Card({
   const toggleWish = useWish((state) => state.toggle);
 
   return (
-    <div id={cardId} className="card">
+    <div id={productId} className="card">
       <div
         className="card__image-wrapper"
         ref={wrapperRef}
@@ -97,7 +97,7 @@ export default function Card({
             className="card__action-btn"
             onClick={() =>
               toggleWish({
-                cardId: cardId,
+                productId: productId,
                 imageAvif: imageAvif,
                 imageWebp: imageWebp,
                 productName: productName,
@@ -112,7 +112,7 @@ export default function Card({
             className="card__action-btn"
             onClick={() =>
               toggleCart({
-                cardId: cardId,
+                productId: productId,
                 imageAvif: imageAvif,
                 imageWebp: imageWebp,
                 productName: productName,

@@ -12,8 +12,8 @@ export default function ProductsPage() {
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-8 px-4 pb-10">
         {products.map((p: Product) => (
           <Card
-            key={p.cardId}
-            cardId={p.cardId}
+            key={p.productId}
+            productId={p.productId}
             imageAvif={p.imageAvif}
             imageWebp={p.imageWebp}
             productName={p.productName}

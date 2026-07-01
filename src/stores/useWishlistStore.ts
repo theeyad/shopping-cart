@@ -1,45 +1,38 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
+import type { ProductObj } from "@/types/types";
 
-interface productObj {
-  cardId: string;
-  imageAvif?: string;
-  imageWebp?: string;
-  productName?: string;
-  description?: string;
-  price?: string;
-}
 
-interface wishListStore {
-  wishProducts: productObj[];
+interface WishlistStore {
+  wishProducts: ProductObj[];
   totalItems: () => number;
-  add: (product: productObj) => void;
-  remove: (product: productObj) => void;
+  add: (product: ProductObj) => void;
+  remove: (product: ProductObj) => void;
   clear: () => void;
-  toggle: (product: productObj) => void;
-  isInWish: (cardId: string) => boolean;
+  toggle: (product: ProductObj) => void;
+  isInWish: (productId: string) => boolean;
 }
 
-export const useWish = create<wishListStore>()(
+export const useWish = create<WishlistStore>()(
   persist(
     (set, get) => ({
       wishProducts: [],
-      totalItems() {
+      totalItems(): number {
         return get().wishProducts.length;
       },
-      add(product) {
+      add(product: ProductObj) {
         set((state) => {
-          const exist = get().isInWish(product.cardId);
+          const exist = get().isInWish(product.productId);
           if (exist) return state;
 
           return { wishProducts: [...state.wishProducts, product] };
         });
       },
-      remove(product) {
+      remove(product: ProductObj) {
         set((state) => {
           return {
             wishProducts: state.wishProducts.filter(
-              (p: productObj) => p.cardId !== product.cardId,
+              (p: ProductObj) => p.productId !== product.productId,
             ),
           };
         });
@@ -49,13 +42,13 @@ export const useWish = create<wishListStore>()(
           return { wishProducts: [] };
         });
       },
-      toggle(product) {
-        const exist = get().isInWish(product.cardId);
+      toggle(product: ProductObj) {
+        const exist = get().isInWish(product.productId);
 
         exist ? get().remove(product) : get().add(product);
       },
-      isInWish(cardId) {
-        return get().wishProducts.some((p: productObj) => p.cardId === cardId);
+      isInWish(productId: string): boolean {
+        return get().wishProducts.some((p: ProductObj) => p.productId === productId);
       },
     }),
     {

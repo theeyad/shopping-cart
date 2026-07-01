@@ -1,45 +1,37 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
+import type { ProductObj } from "@/types/types";
 
-interface productObj {
-  cardId: string;
-  imageAvif?: string;
-  imageWebp?: string;
-  productName?: string;
-  description?: string;
-  price?: string;
-}
-
-interface cartStore {
-  cartProducts: productObj[];
+interface CartStore {
+  cartProducts: ProductObj[];
   totalItems: () => number;
-  add: (product: productObj) => void;
-  remove: (product: productObj) => void;
+  add: (product: ProductObj) => void;
+  remove: (product: ProductObj) => void;
   clear: () => void;
-  toggle: (product: productObj) => void;
-  isInCart: (cardId: string) => boolean;
+  toggle: (product: ProductObj) => void;
+  isInCart: (productId: string) => boolean;
 }
 
-export const useCart = create<cartStore>()(
+export const useCart = create<CartStore>()(
   persist(
     (set, get) => ({
       cartProducts: [],
-      totalItems: () => {
+      totalItems(): number {
         return get().cartProducts.length;
       },
-      add: (product: productObj) => {
+      add: (product: ProductObj) => {
         set((state) => {
-          const exists: boolean = get().isInCart(product.cardId);
+          const exists: boolean = get().isInCart(product.productId);
           if (exists) return state;
 
           return { cartProducts: [...state.cartProducts, product] };
         });
       },
-      remove: (product: productObj) => {
+      remove: (product: ProductObj) => {
         set((state) => {
           return {
             cartProducts: state.cartProducts.filter(
-              (p: productObj) => p.cardId !== product.cardId,
+              (p: ProductObj) => p.productId !== product.productId,
             ),
           };
         });
@@ -49,13 +41,13 @@ export const useCart = create<cartStore>()(
           return { cartProducts: [] };
         });
       },
-      toggle: (product: productObj) => {
-        const exists: boolean = get().isInCart(product.cardId);
+      toggle: (product: ProductObj) => {
+        const exists: boolean = get().isInCart(product.productId);
 
         exists ? get().remove(product) : get().add(product);
       },
-      isInCart: (cardId): boolean => {
-        return get().cartProducts.some((p: productObj) => p.cardId === cardId);
+      isInCart: (productId: string): boolean => {
+        return get().cartProducts.some((p: ProductObj) => p.productId === productId);
       },
     }),
     { name: "cartStorage" },
